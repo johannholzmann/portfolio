@@ -21,19 +21,19 @@ export default async function Home() {
             <p className={`${displayFont.className} text-sm uppercase tracking-[0.38em] text-sky-300`}>
               Software Engineer
             </p>
-            <h1 className="font-heading max-w-3xl text-4xl font-semibold leading-tight tracking-[-0.04em] text-ivory sm:text-5xl md:text-7xl">
+            <h1 className="font-heading max-w-3xl text-4xl/tight font-semibold tracking-[-0.04em] text-ivory sm:text-5xl/none md:text-7xl/none">
               Johann Holzmann
             </h1>
             <p className="max-w-3xl text-lg font-medium text-slate-300 md:text-xl">
               Ingeniero en Computación · Universidad Nacional del Sur
             </p>
-            <p className="max-w-3xl text-base leading-8 text-slate-300 md:text-lg">
+            <p className="max-w-3xl text-base/8 text-slate-300 md:text-lg/7">
               Cuento con <strong className="font-semibold">más de 3 años de experiencia</strong> en desarrollo de software, con foco en <strong className="font-semibold">backend</strong> y en el diseño de aplicaciones empresariales, desarrollo y mantenimiento de APIs REST con .NET, Laravel y Node.js. También trabajé con bases de datos relacionales, Angular, React y Next.js, y el despliegue de aplicaciones en servidores.
             </p>
-            <p className="max-w-3xl text-base leading-8 text-slate-300 md:text-lg">
+            <p className="max-w-3xl text-base/8 text-slate-300 md:text-lg/7">
               Fundamentalista de la simplicidad, la claridad, el código limpio y la escalabilidad. Apasionado por la tecnología, el diseño y la innovación, siempre buscando aprender y mejorar en cada proyecto.
             </p>
-            <p className="max-w-3xl text-base leading-8 text-slate-300 md:text-lg">
+            <p className="max-w-3xl text-base/8 text-slate-300 md:text-lg/7">
               Actualmente estoy en <strong className="font-semibold">búsqueda activa</strong> de oportunidades como Backend Developer, Fullstack Developer o Software Engineer.
             </p>
           </div>
