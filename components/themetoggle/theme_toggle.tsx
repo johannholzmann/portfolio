@@ -1,13 +1,10 @@
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react';
+import { useHasHydrated } from "@/lib/use-has-hydrated";
 
 const ThemeToggle = () => {
   const { theme, setTheme } = useTheme()
-  const [icon, setIcon] = useState("");
-
-  useEffect(() => {
-    setIcon(theme == "dark" ? '☀️' : '🌙');
-  }, [theme]);
+  const hasHydrated = useHasHydrated();
+  const icon = hasHydrated ? (theme === "dark" ? "☀️" : "🌙") : "";
 
   return (
     <button className={`text-2xl hover:animate-spin`} type='button' onClick={() => setTheme(theme == 'dark' ? 'light' : 'dark')}>

@@ -32,3 +32,6 @@ yarn-error.log*
 .vercel
 public/IMG_7160.png
 .env
+
+# generated Prisma client
+/lib/generated/prisma

@@ -13,15 +13,15 @@ export function generateStaticParams() {
 export default async function CaseStudyPage({
   params,
 }: {
-  params: { slug: string } | Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await Promise.resolve(params);
+  const { slug } = await params;
   const caseStudy = getCaseStudy(slug);
   if (!caseStudy) notFound();
 
   return (
     <article className="space-y-10">
-      <div className="space-y-4">
+      <div>
         <Link
           href="/#proyectos"
           className="text-sm text-slate-400 transition hover:text-slate-200"
@@ -29,12 +29,12 @@ export default async function CaseStudyPage({
           Volver a proyectos
         </Link>
 
-        <header className="space-y-3">
+        <header className="mt-4 space-y-3">
           <h1 className="text-4xl font-semibold tracking-[-0.03em] text-slate-50 md:text-5xl">
             {caseStudy.title}
           </h1>
           {caseStudy.subtitle ? (
-            <p className="max-w-3xl text-base leading-8 text-slate-300 md:text-lg">
+            <p className="max-w-3xl text-base/8 text-slate-300 md:text-lg/7">
               {caseStudy.subtitle}
             </p>
           ) : null}
