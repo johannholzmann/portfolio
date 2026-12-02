@@ -1,34 +1,33 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from "react";
 
 const KEY_PEPAS = "pepas";
+const PEPAS_CHANGED = "pepas-change";
 
-const Pepas = ({ }) => {
-    const [pepas, setPepas] = useState<number>(0);
-    const [initial, setInitial] = useState<boolean>(true);
+function subscribe(onChange: () => void) {
+    window.addEventListener(PEPAS_CHANGED, onChange);
+    window.addEventListener("storage", onChange);
+    return () => {
+        window.removeEventListener(PEPAS_CHANGED, onChange);
+        window.removeEventListener("storage", onChange);
+    };
+}
 
-    useEffect(() => {
-        if (localStorage) {
-            const existPepas = localStorage.getItem(KEY_PEPAS);
-            if (initial) {
-                if (existPepas) {
-                    const newPepas = parseInt(existPepas);
-                    setPepas(newPepas ? newPepas : 0);
-                }
-                else
-                    localStorage.setItem(KEY_PEPAS, pepas.toString());
-                setInitial(false);
-            }
-            else {
-                if (existPepas)
-                    localStorage.setItem(KEY_PEPAS, pepas.toString());
-            }
-        }
-    }, [pepas]);
+function readPepas() {
+    return Number.parseInt(localStorage.getItem(KEY_PEPAS) ?? "0", 10) || 0;
+}
+
+function readServerPepas() {
+    return 0;
+}
+
+const Pepas = () => {
+    const pepas = useSyncExternalStore(subscribe, readPepas, readServerPepas);
 
     function callback(offset: number) {
-        setPepas((element) => element + offset);
+        localStorage.setItem(KEY_PEPAS, String(readPepas() + offset));
+        window.dispatchEvent(new Event(PEPAS_CHANGED));
     }
 
     return (

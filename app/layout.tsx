@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-<html lang="es">
+    <html lang="es" suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${font.variable} ${headingFont.variable} ${monoFont.variable} min-h-screen bg-ink font-sans text-ivory`}>
         <Providers>
           <div className="sticky top-0 z-40 w-full border-b border-ivory/10 bg-ink/95 backdrop-blur">

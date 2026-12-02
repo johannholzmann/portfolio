@@ -13,9 +13,9 @@ export function generateStaticParams() {
 export default async function CaseStudyPage({
   params,
 }: {
-  params: { slug: string } | Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await Promise.resolve(params);
+  const { slug } = await params;
   const caseStudy = getCaseStudy(slug);
   if (!caseStudy) notFound();
 
