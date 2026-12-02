@@ -3,10 +3,8 @@
 import useSWR from "swr";
 import Spinner from "../spinner";
 
-async function fetcher(): Promise<{ views: number }> {
-    const res = await fetch(`api/views/`, {
-        method: 'GET',
-    });
+async function fetcher(url: string): Promise<{ views: number }> {
+    const res = await fetch(url);
     if (!res.ok)
         throw new Error("Error al obtener vistas")
     const views = await res.json();
@@ -14,7 +12,7 @@ async function fetcher(): Promise<{ views: number }> {
 }
 
 export default function View() {
-    const { data: views, error } = useSWR([`api/views/`], fetcher, {
+    const { data: views, error } = useSWR("/api/views", fetcher, {
         revalidateOnFocus: false,
     });
     if (!error) {
