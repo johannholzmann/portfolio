@@ -1,6 +1,6 @@
 export const dynamic = 'force-dynamic';
 
-import { PrismaClient } from "@prisma/client";
+import { getPrisma } from "@/lib/prisma";
 import { createHash } from "crypto";
 import { differenceInHours } from "date-fns";
 import { NextRequest, NextResponse } from "next/server";
@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
-        const prisma = new PrismaClient();
+        const prisma = getPrisma();
         const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
         const encryptedIp = getEncryptedIP(ip ?? "127.0.0.1");
 
